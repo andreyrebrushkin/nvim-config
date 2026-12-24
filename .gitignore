@@ -1,0 +1,7 @@
+*.bak
+*.swp
+*.swo
+*~
+.env
+.env.*
+.netrwhist
