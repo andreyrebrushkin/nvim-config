@@ -134,10 +134,24 @@ require("lazy").setup({
                 bash = { "shellcheck" },
             }
 
+            -- Проверка несохранённого текста
+            lint.linters.shellcheck.stdin = true
+            lint.linters.shellcheck.args = {
+                "--format",
+                "json1",
+                "-",
+            }
             -- При повторной настройке удаляем только свои обработчики.
             local group = vim.api.nvim_create_augroup("ShellCheckOnEdit", { clear = true })
             vim.api.nvim_create_autocmd(
-                { "BufEnter", "BufWritePost", "InsertLeave" },
+                {
+                    "BufEnter",
+                    "BufWritePost",
+                    "InsertLeave",
+                    "TextChangedI",
+                    "TextChangedP",
+                    "TextChanged",
+                },
                 {
                     group = group,
                     pattern = { "*.sh", "*.bash" },
@@ -153,6 +167,7 @@ require("lazy").setup({
                 signs = true,
                 underline = true,
                 severity_sort = true,
+                update_in_insert = true,
             })
         end,
     },
